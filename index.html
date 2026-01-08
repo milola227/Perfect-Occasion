@@ -1,0 +1,86 @@
+<body style="background-color: #1a1a1a; text-align: center; color: white; font-family: sans-serif;">
+
+  <div style="padding: 20px;">
+    <img src="https://via.placeholder.com/150/d4af37/000000?text=Perfect+Occasion" style="border-radius: 50%; border: 3px solid #d4af37;">
+    
+    <h1 style="color: #d4af37;">Perfect Occasion</h1>
+    <p>Event & Catering Service</p>
+    <p style="color: #ccc; font-size: 12px;">Taste the Perfection in Every Occasion</p>
+  </div>
+
+  <div style="text-align: left; color: #ccc;">
+
+  <p style="margin-bottom: 5px; color: #d4af37;">Type of Event:</p>
+  <select id="service" style="width: 100%; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+    <option>Wedding Ceremony</option>
+    <option>Birthday Party</option>
+    <option>Corporate Event</option>
+    <option>Burial Ceremony</option>
+    <option>Just Home Delivery</option>
+  </select>
+
+  <p style="margin-bottom: 5px; color: #d4af37;">Number of Guests:</p>
+  <input id="guests" type="number" placeholder="e.g. 500" style="width: 93%; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+
+  <p style="margin-bottom: 5px; color: #d4af37;">Event Date:</p>
+  <input id="date" type="date" style="width: 93%; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+
+  <p style="margin-bottom: 5px; color: #d4af37;">Food Preference / Notes:</p>
+  <textarea id="notes" placeholder="e.g. Jollof Rice, Fried Rice, and Asun..." style="width: 93%; padding: 10px; border-radius: 5px; height: 60px;"></textarea>
+
+</div>
+<div style="margin-top: 40px; margin-bottom: 40px;">
+  
+  <h3 style="color: #d4af37; margin-bottom: 20px;">Our Recent Works</h3>
+
+  <div style="margin-bottom: 20px;">
+    <img src="https://via.placeholder.com/400x250/333/d4af37?text=Delicious+Jollof" style="width: 100%; border-radius: 10px; border: 2px solid #555;">
+    <p style="color: #ccc; font-size: 14px; margin-top: 5px;">Signature Jollof Rice</p>
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <img src="https://via.placeholder.com/400x250/333/d4af37?text=Small+Chops" style="width: 100%; border-radius: 10px; border: 2px solid #555;">
+    <p style="color: #ccc; font-size: 14px; margin-top: 5px;">Premium Small Chops</p>
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <img src="https://via.placeholder.com/400x250/333/d4af37?text=Grilled+Chicken" style="width: 100%; border-radius: 10px; border: 2px solid #555;">
+    <p style="color: #ccc; font-size: 14px; margin-top: 5px;">Peppered Chicken</p>
+  </div>
+
+  <button onclick="sendToWhatsapp()" style="background-color: #d4af37; color: black; padding: 15px 30px; border: none; font-weight: bold; border-radius: 5px; margin-top: 20px; font-size: 16px;">
+  Get My Quote
+</button>
+<div style="margin-top: 50px; font-size: 10px; color: #777;">
+  <p>© 2025 Perfect Occasion Catering.</p>
+  <p>Built with ❤️ by Milola</p>
+</div>
+
+<script> function sendToWhatsapp() {
+  // 1. Read ALL the boxes
+  var service = document.getElementById("service").value;
+  var count = document.getElementById("guests").value;
+  var date = document.getElementById("date").value;
+  var notes = document.getElementById("notes").value;
+
+  // 2. Validation: Make sure they didn't leave empty boxes
+  if (count === "" || date === "") {
+    alert("Please fill in the Guests and Date!");
+    return;
+  }
+
+  // 3. Create a Professional Message
+  var message = "Hello Perfect Occasion,%0A%0A"; // %0A means 'New Line'
+  message += "I would like to request a quote:%0A";
+  message += "-----------------------%0A";
+  message += "📅 *Event:* " + service + "%0A";
+  message += "👥 *Guests:* " + count + "%0A";
+  message += "🗓️ *Date:* " + date + "%0A";
+  message += "🍽️ *Request:* " + notes;
+
+  // 4. Send it
+  var url = "https://wa.me/2348137210025?text=" + message;
+  window.open(url, '_blank').focus();
+}
+</script>
+</body>
